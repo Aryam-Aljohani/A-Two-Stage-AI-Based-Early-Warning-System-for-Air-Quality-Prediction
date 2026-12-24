@@ -50,41 +50,6 @@ The study uses hourly air-quality data from 12 monitoring stations in Beijing.
 | AUC | 93.0% | 89.7% |
 | MCC | 0.600 | 0.517 |
 
-## Project Files
-
-- `features.py` — Creates features, forecast targets, and alert labels.
-- `common.py` — Defines predictors, folds, scaling, and shared functions.
-- `models.py` — Contains the NumPy XGBoost, LSTM, and GRU implementations.
-- `stage1.py` — Trains Stage 1 machine-learning regression models.
-- `stage1_dl.py` — Trains and evaluates Stage 1 deep-learning models.
-- `select_stage1.py` — Selects the best forecaster and creates forecast features.
-- `stage2.py` — Trains Stage 2 Red Alert classifiers.
-- `assets.py` — Produces statistical analyses, tables, and figures.
-- `importance.py` — Calculates permutation feature importance.
-
-## Requirements
-
-Python 3 with the following packages:
-
-```bash
-pip install numpy pandas scipy scikit-learn matplotlib
-```
-
-## Running the Pipeline
-
-The scripts expect the input data in pickle format.
-
-```bash
-python features.py data/raw_data.pkl data/features.pkl
-
-python stage1.py data/features.pkl results xgb
-python stage1.py data/features.pkl results trees
-python stage1_dl.py data/features.pkl results dl
-
-python select_stage1.py data/features.pkl results
-
-python stage2.py data/features.pkl results ml
-python stage2.py data/features.pkl results dl
 
 python assets.py data/features.pkl results outputs
 python importance.py data/features.pkl results outputs "Logistic Regression"
