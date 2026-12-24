@@ -49,7 +49,9 @@ The study uses hourly air-quality data from 12 monitoring stations in Beijing.
 | F1-score | 64.6% | 57.1% |
 | AUC | 93.0% | 89.7% |
 | MCC | 0.600 | 0.517 |
+## Conclusion
 
+The results show that a two-stage system can forecast PM2.5 concentrations and use those forecasts to support early Red Alert detection. XGBoost performed best in the regression stage, while Logistic Regression performed best in the classification stage. Future work should improve performance across seasons, include weather forecasts, and evaluate the system using local air-quality data from Saudi Arabia.
 
 python assets.py data/features.pkl results outputs
 python importance.py data/features.pkl results outputs "Logistic Regression"
